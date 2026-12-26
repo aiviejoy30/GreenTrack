@@ -12,7 +12,9 @@ export default defineConfig({
             refresh: true,
         }),
         react(),
-        inertia(),
+        inertia({
+    ssr: false,
+}),
         tailwindcss(),
     ],
 });
