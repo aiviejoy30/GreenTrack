@@ -14,9 +14,11 @@ use Inertia\Response;
 
 class LoginController extends Controller
 {
-    public function create(): Response
+       public function create(): Response
     {
-        return Inertia::render('Auth/Login');
+        return Inertia::render('Auth/Login', [
+            'status' => session('status'),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

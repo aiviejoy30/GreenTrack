@@ -1,11 +1,11 @@
-import { useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 
 const input =
     'w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-200';
 
-export default function Login() {
+export default function Login({ status }: { status?: string }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
         password: '',
@@ -25,6 +25,10 @@ export default function Login() {
                 <p className="mb-6 mt-2 text-center text-sm text-green-900">
                     Tree Planting Management and Monitoring System
                 </p>
+
+                {status && (
+                    <p className="mb-4 rounded-xl bg-green-100 p-3 text-sm text-green-900">{status}</p>
+                )}
 
                 <form onSubmit={submit} className="space-y-4">
                     <label className="block">
@@ -52,8 +56,11 @@ export default function Login() {
                     </button>
                 </form>
 
-                <p className="mt-4 text-center text-sm text-gray-600">
-                    Forgot password? Contact your administrator.
+                <p className="mt-6 text-center text-sm text-gray-600">
+                    Want to volunteer?{' '}
+                    <Link href="/register" className="font-semibold text-green-800 underline">
+                        Register here
+                    </Link>
                 </p>
             </div>
         </main>
