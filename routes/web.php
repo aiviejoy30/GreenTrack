@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\DashboardController;
 
 Route::redirect('/', '/login');
 
@@ -15,11 +16,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard', [
-            'user' => request()->user()->only('name', 'role'),
-        ]);
-    })->name('dashboard');
+
+        Route::get('/dashboard', DashboardController::class)
+        ->middleware('role:super_admin,admin,volunteer')
+    ->name('dashboard');
 
     Route::post('/logout', [LoginController::class, 'destroy']);
 });
