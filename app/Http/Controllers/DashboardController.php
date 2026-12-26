@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,15 +15,22 @@ class DashboardController extends Controller
         $stats = [];
 
         if ($user->role !== 'volunteer') {
+            $count = fn (string $role, string $status) => User::where('role', $role)->where('status', $status)->count();
+
             $stats = [
-                'Active Admins' => User::where('role', 'admin')->where('status', 'active')->count(),
-                'Active Volunteers' => User::where('role', 'volunteer')->where('status', 'active')->count(),
-                'Pending Volunteers' => User::where('role', 'volunteer')->where('status', 'pending')->count(),
-                'Tree Species' => Schema::hasTable('tree_species') ? DB::table('tree_species')->count() : 0,
+                'Active Admins' => $count('admin', 'active'),
+                'Active Volunteers' => $count('volunteer', 'active'),
+                'Pending Volunteers' => $count('volunteer', 'pending'),
             ];
         }
 
-        return Inertia::render('Dashboard', [
+        $page = match ($user->role) {
+            'super_admin' => 'SuperAdmin/Dashboard',
+            'admin' => 'Admin/Dashboard',
+            default => 'Volunteer/Dashboard',
+        };
+
+        return Inertia::render($page, [
             'user' => $user->only('name', 'role'),
             'stats' => $stats,
         ]);
